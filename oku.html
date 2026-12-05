@@ -1,65 +1,160 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bölüm Oku | Ayzümrütgülü</title>
+    <title>Kitap Detayı | Ayzümrütgülü</title>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background-color: #f4f0ea;
             color: #2c2c2c;
-            font-family: Georgia, serif;
-            line-height: 1.8;
-            margin: 0;
-            padding: 0;
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
         }
-        .container {
-            max-width: 750px;
-            margin: 50px auto;
-            padding: 40px;
-            background-color: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        /* Üst Menü */
+        header {
+            background-color: #eae4dc;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd6cc;
         }
-        .geri-btn {
-            display: inline-block;
-            margin-bottom: 30px;
-            color: #e05a2b;
+        .logo { font-size: 20px; font-weight: bold; color: #2c2c2c; text-decoration: none; }
+        nav a {
+            margin-left: 22px;
             text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            font-family: sans-serif;
+        }
+        /* Kitap Giriş Alanı */
+        .kitap-hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, #b8dce8 0%, #e4eff3 70%, #f4f0ea 100%);
+        }
+        .kitap-kapak {
+            width: 170px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        .kitap-hero h1 { font-size: 32px; letter-spacing: 1px; margin-bottom: 10px; }
+        .kitap-soz { font-style: italic; color: #555; margin-bottom: 25px; font-size: 15px; }
+        .buton-grup { display: flex; justify-content: center; gap: 12px; }
+        .btn-turuncu {
+            background-color: #f26b5b;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-family: sans-serif;
+            font-size: 13px;
             font-weight: bold;
         }
-        h1 {
-            text-align: center;
-            font-size: 28px;
-            margin-bottom: 5px;
+        /* Ortak Bölüm Yapısı */
+        .bolum-alani { max-width: 1000px; margin: 50px auto; padding: 0 20px; text-align: center; }
+        .bolum-alani h2 { font-size: 26px; margin-bottom: 8px; }
+        .alt-aciklama { color: #777; font-size: 14px; font-family: sans-serif; margin-bottom: 35px; }
+        /* Kart Izgarası */
+        .kartlar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
         }
-        h2 {
-            text-align: center;
-            font-size: 18px;
-            color: #777;
-            font-weight: normal;
-            margin-bottom: 40px;
+        .kart {
+            background-color: #ffffff;
+            padding: 25px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #ece6de;
         }
-        p {
-            font-size: 17px;
-            margin-bottom: 20px;
-            text-indent: 25px;
+        .kart h3 { font-size: 16px; margin-bottom: 10px; font-family: sans-serif; color: #333; }
+        .kart p { font-size: 13px; color: #666; font-family: sans-serif; margin-bottom: 18px; }
+        .kart-ikon { font-size: 28px; margin-bottom: 12px; }
+        .btn-kucuk {
+            display: inline-block;
+            background-color: #f26b5b;
+            color: #fff;
+            padding: 6px 22px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 12px;
+            font-family: sans-serif;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <a href="index.html" class="geri-btn">← Ana Sayfaya Dön</a>
-    
-    <h1>Kitap Adı Buraya</h1>
-    <h2>1. Bölüm: Bölüm Başlığı</h2>
-    
-    <p>Buraya kitabınızın ilk paragrafını yazabilirsiniz. Satır araları ve yazı tipi okurların gözünü yormayacak şekilde ayarlanmıştır.</p>
-    
-    <p>Buraya ikinci paragrafı ekleyebilirsiniz. Yeni paragraflar eklemek için bu p etiketlerini kopyalayıp alt alta yapıştırmanız yeterlidir.</p>
-</div>
+<header>
+    <a href="index.html" class="logo">Ayzümrütgülü</a>
+    <nav>
+        <a href="index.html">Anasayfa</a>
+        <a href="index.html#kitaplar">Kitaplar</a>
+        <a href="index.html#hakkimda">Hakkımda</a>
+        <a href="index.html#iletisim">İletişim</a>
+    </nav>
+</header>
+
+<section class="kitap-hero">
+    <img src="kapak.webp" alt="Kitap Kapağı" class="kitap-kapak">
+    <h1>KİTAP ADI BURAYA</h1>
+    <p class="kitap-soz">"Buraya kitabınızdan etkileyici bir alıntı veya kısa bir söz yazabilirsiniz."</p>
+    <div class="buton-grup">
+        <a href="#duyurular" class="btn-turuncu">Güncel Duyurular</a>
+        <a href="#bolumler" class="btn-turuncu">Bölümlere Göz At</a>
+    </div>
+</section>
+
+<section id="duyurular" class="bolum-alani">
+    <h2>Güncel Duyurular</h2>
+    <p class="alt-aciklama">Yazarla ilgili etkinlikler, imza günleri ve en yeni haberler için bu bölümü takip edin.</p>
+    <div class="kartlar">
+        <div class="kart">
+            <div class="kart-ikon">✍️</div>
+            <h3>YENİ BÖLÜM YAYINDA!</h3>
+            <p>Hikayemizin yeni bölümü okurlarla buluştu.</p>
+        </div>
+        <div class="kart">
+            <div class="kart-ikon">📖</div>
+            <h3>YAKINDA SİZLERLE</h3>
+            <p>Yeni kurgu hazırlıkları tüm hızıyla devam ediyor.</p>
+        </div>
+        <div class="kart">
+            <div class="kart-ikon">📢</div>
+            <h3>DUYURU</h3>
+            <p>Güncellemeler için sosyal medya hesaplarımızı takip edin.</p>
+        </div>
+    </div>
+</section>
+
+<section id="bolumler" class="bolum-alani">
+    <h2>Kitap Bölümleri</h2>
+    <p class="alt-aciklama">Okumak istediğiniz bölümü aşağıdan seçebilirsiniz.</p>
+    <div class="kartlar">
+        <div class="kart">
+            <h3>GİRİŞ</h3>
+            <p>Hikayenin başlangıç bölümü</p>
+            <a href="bolum1.html" class="btn-kucuk">Oku</a>
+        </div>
+        <div class="kart">
+            <h3>1. BÖLÜM</h3>
+            <p>İlk bölüm özeti veya başlığı</p>
+            <a href="bolum1.html" class="btn-kucuk">Oku</a>
+        </div>
+        <div class="kart">
+            <h3>2. BÖLÜM</h3>
+            <p>İkinci bölüm özeti veya başlığı</p>
+            <a href="bolum2.html" class="btn-kucuk">Oku</a>
+        </div>
+    </div>
+</section>
 
 </body>
 </html>
+
 

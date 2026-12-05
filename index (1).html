@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayzümrütgülü</title>
+<link rel="stylesheet" href="https://cloudflare.com">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+  body { font-family: Georgia, serif; background: #f4efe6; color: #2b2623; }
+
+
+  .navbar-wrapper { position: fixed; top: 20px; left: 0; right: 0; display: flex; justify-content: center; z-index: 100; padding: 0 20px; }
+  .navbar { background: rgba(244, 239, 230, 0.92); backdrop-filter: blur(8px); width: 100%; max-width: 1050px; padding: 16px 35px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .logo { font-size: 1.35rem; color: #2b2623; text-decoration: none; cursor: pointer; }
+  .nav-links a { margin-left: 24px; text-decoration: none; color: #5c534c; font-family: sans-serif; font-size: 0.9rem; cursor: pointer; }
+  .nav-links a:hover { color: #000; }
+
+
+  .hero { height: 100vh; background: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.25)), url('kar.jpeg') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+  .hero h1 { font-size: 2.2rem; font-weight: normal; letter-spacing: 5px; color: #2b2623; margin-bottom: 12px; text-shadow: 0 2px 15px rgba(255,255,255,0.8); }
+  .hero p { font-family: sans-serif; font-size: 0.85rem; letter-spacing: 3px; color: #3a322d; margin-bottom: 28px; font-weight: bold; }
+  .kesfet-btn { background: #d96b43; color: #fff; padding: 13px 34px; border-radius: 25px; font-family: sans-serif; font-size: 0.95rem; text-decoration: none; }
+
+
+  section { max-width: 960px; margin: 0 auto; padding: 90px 25px; }
+
+
+  .bolum-baslik { font-size: 2.1rem; font-weight: normal; margin-bottom: 40px; text-align: center; padding-bottom: 12px; border-bottom: 2px solid #000000; width: fit-content; margin-left: auto; margin-right: auto; }
+
+
+  .hakkimda-kutu { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+  .hakkimda-foto-cerceve { filter: drop-shadow(0 8px 20px rgba(0,0,0,0.14)); }
+  .hakkimda-foto { width: 300px; height: 380px; object-fit: cover; display: block; clip-path: polygon(12% 0%, 88% 0%, 100% 10%, 100% 90%, 88% 100%, 12% 100%, 0% 90%, 0% 10%); }
+  .hakkimda-yazi { flex: 1; min-width: 260px; }
+  .hakkimda-yazi p { font-style: italic; line-height: 1.85; color: #5c5149; font-size: 1.08rem; margin-bottom: 22px; }
+  .iletisime-gec-btn { display: inline-block; background: #525645; color: #fff; padding: 10px 26px; border-radius: 20px; text-decoration: none; font-family: sans-serif; font-size: 0.9rem; }
+
+
+  .kitap-kart-beyaz { background: #fcfbf9; border: 1px solid #ebe5da; border-radius: 18px; padding: 24px; max-width: 310px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,0.06); }
+  .kitap-kart-beyaz img { width: 100%; height: 360px; object-fit: cover; border-radius: 12px; }
+  .kitap-kart-beyaz h3 { margin: 18px 0 10px 0; font-size: 1.45rem; font-weight: normal; color: #2b2623; }
+  .kitap-kart-beyaz p { font-style: italic; text-decoration: underline; font-size: 0.92rem; line-height: 1.65; color: #4a453e; margin-bottom: 20px; }
+  .oku-btn { background: #525645; color: #fff; padding: 11px 48px; border-radius: 8px; font-family: sans-serif; font-size: 0.95rem; border: none; cursor: pointer; transition: opacity 0.2s; }
+  .oku-btn:hover { opacity: 0.9; }
+
+
+  .iletisim-kutu { max-width: 540px; margin: 40px auto 50px auto; background: #ebe4d8; padding: 40px; border-radius: 18px; text-align: center; }
+  .iletisim-kutu h2 { font-size: 1.8rem; font-weight: normal; margin-bottom: 24px; padding-bottom: 10px; border-bottom: 2px solid #000000; display: inline-block; }
+  .iletisim-alt-yazi { font-style: italic; color: #5c5149; font-size: 0.95rem; margin: -8px 0 22px 0; line-height: 1.6; }
+  .iletisim-kutu input, .iletisim-kutu textarea { width: 100%; padding: 12px 15px; margin-bottom: 14px; border: 1px solid #dcd3c4; border-radius: 8px; background: #f7f4ee; font-family: sans-serif; font-size: 0.9rem; }
+  .gonder-btn { width: 100%; background: #6e675f; color: #fff; border: none; padding: 13px; border-radius: 25px; font-family: sans-serif; font-size: 0.95rem; cursor: pointer; }
+
+
+  .footer-alani { text-align: center; padding: 25px 20px 55px 20px; color: #6e635b; font-size: 0.85rem; max-width: 960px; margin: 0 auto; }
+  .sosyal-ikonlar { margin-bottom: 14px; }
+  .wp-ikon-link { color: #000000; font-size: 30px; text-decoration: none; display: inline-block; transition: transform 0.2s, opacity 0.2s; }
+  .wp-ikon-link:hover { transform: scale(1.12); opacity: 0.75; }
+
+
+  #okuma-sayfasi { display: none; max-width: 740px; margin: 0 auto; padding: 120px 25px 90px 25px; line-height: 1.9; }
+  .geri-btn { background: #fcfbf9; border: 1px solid #d6cec0; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-family: sans-serif; font-size: 0.85rem; margin-bottom: 25px; color: #2b2623; }
+  .bolum-baslik-okuma { font-size: 1.8rem; font-weight: normal; margin-bottom: 25px; color: #2b2623; border-bottom: 1px solid #dcd3c4; padding-bottom: 12px; }
+  .satir { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 10px; border-radius: 8px; margin-bottom: 10px; transition: background 0.2s; }
+  .satir:hover { background: #ebe4d8; }
+  .yorum-btn { background: #fcfbf9; border: 1px solid #cfc5b4; border-radius: 14px; padding: 2px 9px; cursor: pointer; font-size: 12px; margin-left: 12px; flex-shrink: 0; font-family: sans-serif; color: #3a322d; }
+  .yorum-btn.dolu { background: #525645; color: #fff; border-color: #525645; }
+
+
+  .panel { display: none; position: fixed; top: 0; right: 0; width: 330px; max-width: 90vw; height: 100%; background: #fcfbf9; box-shadow: -4px 0 20px rgba(0,0,0,0.18); padding: 20px; z-index: 9999; font-family: sans-serif; flex-direction: column; }
+  .panel.acik { display: flex; }
+  .liste { flex: 1; overflow-y: auto; margin: 12px 0; border-top: 1px solid #e2dacd; padding-top: 12px; }
+  .yorum { border-bottom: 1px solid #ebe5da; padding-bottom: 8px; margin-bottom: 10px; font-size: 14px; }
+  .panel input, .panel textarea { width: 100%; margin-bottom: 8px; padding: 9px; border: 1px solid #dcd3c4; border-radius: 6px; background: #fff; }
+  .panel-gonder { background: #525645; color: #fff; border: none; padding: 11px; width: 100%; border-radius: 6px; cursor: pointer; font-weight: bold; }
+</style>
+</head>
+<body>
+
+
+<div class="navbar-wrapper">
+  <div class="navbar">
+    <a onclick="anaSayfayaDon()" href="#anasayfa" class="logo">Ayzümrütgülü</a>
+    <div class="nav-links">
+      <a onclick="anaSayfayaDon()" href="#anasayfa">Anasayfa</a>
+      <a onclick="anaSayfayaDon()" href="#kitaplar">Kitaplar</a>
+      <a onclick="anaSayfayaDon()" href="#hakkimda">Hakkımda</a>
+      <a onclick="anaSayfayaDon()" href="#iletisim">İletişim</a>
+    </div>
+  </div>
+</div>
+
+
+<div id="ana-vitrin">
+  <div class="hero" id="anasayfa">
+    <h1>Ayzümrütgülü</h1>
+    <p>DİŞİSEL HESAP</p>
+    <a href="#hakkimda" class="kesfet-btn">Keşfet</a>
+  </div>
+
+
+  <section id="hakkimda">
+    <h2 class="bolum-baslik">Hakkımda</h2>
+    <div class="hakkimda-kutu">
+      <div class="hakkimda-foto-cerceve">
+        <img src="IMG_E1177.JPG" class="hakkimda-foto">
+      </div>
+      <div class="hakkimda-yazi">
+        <p>"Bazıları acısını, kırıldığını, fırtınasını içine alır ve bilmezler gözyaşını; içinin ve kalbinin nasıl kırılıp yağmur ve kış gibi yağdığını, sonbahardaki gibi estiğini."</p>
+        <a href="#iletisim" class="iletisime-gec-btn">İletişime Geç</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="kitaplar" class="kitaplar-bolumu">
+    <h2 class="bolum-baslik">Kitaplarım</h2>
+    <div class="kitap-kart-beyaz">
+      <img src="kapak.webp" alt="Hayat bir yerde buluşur">
+      <h3>Hayat bir yerde buluşur</h3>
+      <p>Sessiz ve konuşmayan sakin insanların içinde fırtınalar ve acılar vardır, bir de hayattan bıkmışlık vardır.</p>
+      <button class="oku-btn" onclick="bolumAc()">Oku</button>
+    </div>
+  </section>
+
+
+  <div class="iletisim-kutu" id="iletisim">
+    <h2>İletişim</h2>
+    <p class="iletisim-alt-yazi">Sorularınız, görüşleriniz ve düşünceleriniz için bana ulaşın.</p>
+    <form onsubmit="event.preventDefault(); alert('Mesajınız gönderildi!');">
+      <input type="text" placeholder="İsim" required>
+      <input type="email" placeholder="E-posta" required>
+      <textarea rows="4" placeholder="Mesajınız" required></textarea>
+      <button type="submit" class="gonder-btn">Gönder</button>
+    </form>
+  </div>
+
+
+  <div class="footer-alani">
+    <div class="sosyal-ikonlar">
+      <a href="https://whatsapp.com" target="_blank" title="WhatsApp Kanalım" class="wp-ikon-link">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+    <div>© 2026 Ayzümrütgülü. Tüm hakları saklıdır. İzinsiz kopyalanamaz ve çoğaltılamaz.</div>
+  </div>
+</div>
+
+
+<div id="okuma-sayfasi">
+  <button class="geri-btn" onclick="anaSayfayaDon()">← Kitaplara Dön</button>
+  <h2 class="bolum-baslik-okuma">1. Bölüm: Fırtına Öncesi</h2>
+
+
+  <p class="satir">Kimi gecenin karanlığında görevini yapar, sadıktır; kimi adaletini sağlayıp ailesiyle güler, konuşur.</p>
+  <p class="satir">Kimi ise kaderin kendisine hazırladığı fırtınadan habersiz yaşar. Çünkü bazı hikâyeler, yollar kesişmeden önce başlar.</p>
+  <p class="satir">Dondurucu Şırnak ayazı, askeri teçhizatın ağırlığıyla birleşip nefesimi her kestiğinde, ağzımdan çıkan buharın havada anında buz kestiğini görüyordum.</p>
+  <p class="satir">Rakım iki bin beş yüzdü; zifiri karanlığın ortasında, yalçın kayalık sınır hattında Sancak Timi ile birlikte silsile nizamında ilerliyorduk.</p>
+</div>
+
+
+<div class="panel" id="panel">
+×
+
+
+
+
+
+
+
+
+
+
+Yorumu Gönder
+let secili = null;
+let veri = JSON.parse(localStorage.getItem('yorumlar_b1') || '{}');
+document.querySelectorAll('.satir').forEach(function(p, i) {
+let id = 's' + i;
+let sayi = (veri[id] || []).length;
+p.innerHTML = '' + p.innerHTML + '💬 ' + (sayi || '0') + '';
+});
+function bolumAc() {
+document.getElementById('ana-vitrin').style.display = 'none';
+document.getElementById('okuma-sayfasi').style.display = 'block';
+window.scrollTo(0, 0);
+}
+function anaSayfayaDon() {
+document.getElementById('okuma-sayfasi').style.display = 'none';
+document.getElementById('ana-vitrin').style.display = 'block';
+}
+function ac(id, btn) {
+secili = id;
+document.getElementById('alinti').innerText = btn.previousElementSibling.innerText;
+goster();
+document.getElementById('panel').classList.add('acik');
+}
+function kapat() {
+document.getElementById('panel').classList.remove('acik');
+}
+function goster() {
+let l = document.getElementById('liste');
+let y = veri[secili] || [];
+l.innerHTML = y.length ? y.map(function(x) { return '' + x.isim + ': ' + x.mesaj + ''; }).join('') : 'Bu satıra henüz yorum yapılmamış.';
+}
+function ekle() {
+let isim = document.getElementById('isim').value.trim();
+let mesaj = document.getElementById('mesaj').value.trim();
+if (!isim || !mesaj) return;
+if (!veri[secili]) veri[secili] = [];
+veri[secili].push({ isim: isim, mesaj: mesaj });
+localStorage.setItem('yorumlar_b1', JSON.stringify(veri));
+let btn = document.getElementById('btn-' + secili);
+btn.classList.add('dolu');
+btn.innerText = '💬 ' + veri[secili].length;
+document.getElementById('mesaj').value = '';
+goster();
+}

@@ -1,9 +1,10 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kitap Detayı | Ayzümrütgülü</title>
+    <title>Hayat Bir Yerde Buluşur | Ayzümrütgülü</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -29,36 +30,40 @@
             font-size: 14px;
             font-family: sans-serif;
         }
-        /* Kitap Giriş Alanı */
+        /* Kitap Giriş Alanı - Karlı Manzara Arka Planı (kar.jpeg) */
         .kitap-hero {
             text-align: center;
-            padding: 60px 20px;
-            background: linear-gradient(180deg, #b8dce8 0%, #e4eff3 70%, #f4f0ea 100%);
+            padding: 70px 20px;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.55), rgba(244, 240, 234, 0.85)), url('kar.jpeg');
+            background-size: cover;
+            background-position: center;
         }
         .kitap-kapak {
             width: 170px;
             height: 250px;
             object-fit: cover;
             border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
             margin-bottom: 20px;
         }
-        .kitap-hero h1 { font-size: 32px; letter-spacing: 1px; margin-bottom: 10px; }
-        .kitap-soz { font-style: italic; color: #555; margin-bottom: 25px; font-size: 15px; }
+        .kitap-hero h1 { font-size: 32px; letter-spacing: 1px; margin-bottom: 10px; color: #1f1f1f; }
+        .kitap-soz { font-style: italic; color: #333; margin-bottom: 25px; font-size: 15px; max-width: 700px; margin-left: auto; margin-right: auto; font-weight: 500; }
         .buton-grup { display: flex; justify-content: center; gap: 12px; }
+        /* Butonlar Koyu Zeytin/Kahve (#3d3c2b) */
         .btn-turuncu {
-            background-color: #f26b5b;
-            color: #fff;
-            padding: 10px 22px;
-            border-radius: 20px;
+            background-color: #3d3c2b;
+            color: #ffffff;
+            padding: 11px 24px;
+            border-radius: 25px;
             text-decoration: none;
             font-family: sans-serif;
             font-size: 13px;
             font-weight: bold;
         }
+        .btn-turuncu:hover { background-color: #2b2a1e; }
         /* Ortak Bölüm Yapısı */
         .bolum-alani { max-width: 1000px; margin: 50px auto; padding: 0 20px; text-align: center; }
-        .bolum-alani h2 { font-size: 26px; margin-bottom: 8px; }
+        .bolum-alani h2 { font-size: 26px; margin-bottom: 8px; color: #2c2c2c; }
         .alt-aciklama { color: #777; font-size: 14px; font-family: sans-serif; margin-bottom: 35px; }
         /* Kart Izgarası */
         .kartlar {
@@ -76,16 +81,19 @@
         .kart h3 { font-size: 16px; margin-bottom: 10px; font-family: sans-serif; color: #333; }
         .kart p { font-size: 13px; color: #666; font-family: sans-serif; margin-bottom: 18px; }
         .kart-ikon { font-size: 28px; margin-bottom: 12px; }
+        /* Küçük Oku Butonları Koyu Zeytin/Kahve (#3d3c2b) */
         .btn-kucuk {
             display: inline-block;
-            background-color: #f26b5b;
-            color: #fff;
-            padding: 6px 22px;
-            border-radius: 15px;
+            background-color: #3d3c2b;
+            color: #ffffff;
+            padding: 7px 24px;
+            border-radius: 20px;
             text-decoration: none;
             font-size: 12px;
             font-family: sans-serif;
+            font-weight: bold;
         }
+        .btn-kucuk:hover { background-color: #2b2a1e; }
     </style>
 </head>
 <body>
@@ -102,7 +110,7 @@
 
 <section class="kitap-hero">
     <img src="kapak.webp" alt="Kitap Kapağı" class="kitap-kapak">
-    <h1>Hayat bir yerde bulusur</h1>h1>
+    <h1>Hayat Bir Yerde Buluşur</h1>
     <p class="kitap-soz">"Sessiz ve konuşmayan sakin insanların içinde fırtınalar ve acılar vardır, bir de hayattan bıkmışlık vardır."</p>
     <div class="buton-grup">
         <a href="#duyurular" class="btn-turuncu">Güncel Duyurular</a>
@@ -156,5 +164,4 @@
 
 </body>
 </html>
-
 

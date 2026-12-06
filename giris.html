@@ -29,7 +29,12 @@
     .y-oge { padding: 10px 0; border-bottom: 1px solid #e3dcd0; font-size: 14px; }
     input, textarea { width: 100%; background: #dcd6cc; border: none; border-radius: 4px; padding: 10px; margin-bottom: 10px; font-family: sans-serif; }
     .paylas { width: 100%; background: #5c5852; color: #fff; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer; }
-    @media (max-width: 650px) { .kart { padding: 28px 20px; margin: 20px 10px 0; } .bolum-gif { height: 180px; } }
+    @media (max-width: 650px) { .kart { padding: 28px 20px; margin: 20px 10px 0; } .bolum-gif { height: 180px; } } .y-ust { display: flex; justify-content: space-between; align-items: flex-start; }
+    .kalp-btn { background: none; border: none; color: #c87a72; cursor: pointer; font-size: 14px; }
+    .yanit-btn { background: none; border: none; color: #7a7267; font-size: 12px; cursor: pointer; margin-top: 4px; font-weight: bold; }
+    .yanit-kutu { margin-left: 16px; padding-left: 10px; border-left: 2px solid #dcd4c8; margin-top: 8px; font-size: 13px; }
+    .emojiler { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; font-size: 18px; cursor: pointer; }
+    .yanit-hedef { background: #e8e1d5; padding: 10px 12px; border-radius: 6px; font-size: 13px; color: #2c2c2c; }
   </style>
 </head>
 <body>
@@ -47,17 +52,35 @@
     <div id="metin"></div>
   </main>
 
-  <div class="modal" id="modal">
+   <div class="modal" id="modal">
     <div class="m-kutu">
       <div class="m-ust"><h3>Yorumlar</h3><button class="kapat" onclick="kapat()">✕</button></div>
       <div class="liste" id="liste"></div>
+      <label style="display:block; text-align:center; font-size:13px; color:#555; margin-bottom:6px;">Kullanıcı Adı</label>
       <input id="ad" placeholder="Kullanıcı Adı">
+      <label style="display:block; text-align:center; font-size:13px; color:#555; margin-bottom:6px;">Yorum</label>
+      <div class="emojiler">
+        <span onclick="emojiEkle('😊', 'yorum')">😊</span><span onclick="emojiEkle('❤️', 'yorum')">❤️</span><span onclick="emojiEkle('🔥', 'yorum')">🔥</span><span onclick="emojiEkle('😢', 'yorum')">😢</span><span onclick="emojiEkle('😍', 'yorum')">😍</span><span onclick="emojiEkle('🥺', 'yorum')">🥺</span><span onclick="emojiEkle('👏', 'yorum')">👏</span><span onclick="emojiEkle('🤍', 'yorum')">🤍</span>
+      </div>
       <textarea id="yorum" rows="3" placeholder="Yorum yazınız..."></textarea>
       <button class="paylas" onclick="ekle()">Paylaş</button>
     </div>
   </div>
 
-  <script>
+  <div class="modal" id="yanitModal" style="z-index: 110;">
+    <div class="m-kutu" style="max-width: 440px;">
+      <div class="m-ust"><div id="yanitHedef" class="yanit-hedef" style="width:90%;"></div><button class="kapat" onclick="yanitKapat()">✕</button></div>
+      <label style="display:block; text-align:center; font-size:13px; color:#555; margin: 10px 0 6px;">Kullanıcı Adı</label>
+      <input id="yanitAd" placeholder="Kullanıcı Adı giriniz...">
+      <label style="display:block; text-align:center; font-size:13px; color:#555; margin-bottom:6px;">Yanıt</label>
+      <div class="emojiler">
+        <span onclick="emojiEkle('😊', 'yanitMetin')">😊</span><span onclick="emojiEkle('❤️', 'yanitMetin')">❤️</span><span onclick="emojiEkle('🔥', 'yanitMetin')">🔥</span><span onclick="emojiEkle('😢', 'yanitMetin')">😢</span><span onclick="emojiEkle('😍', 'yanitMetin')">😍</span><span onclick="emojiEkle('🥺', 'yanitMetin')">🥺</span>
+      </div>
+      <textarea id="yanitMetin" rows="3" placeholder="Yanıt yazınız..."></textarea>
+      <button class="paylas" onclick="yanitGonder()">Yanıtı Gönder</button>
+    </div>
+  
+   <script>
     const paragraflar = [
       "Herkesin bir hayatı vardı. Dışarıdan bakıldığında sıradan görünen, içinde kimsenin bilmediği onlarca hikâye barındıran hayatlar...",
       "Kimi, geçmişinde bıraktıklarıyla yaşamayı öğrenmişti. Kimi, geleceğe dair kurduğu hayallerin peşinden koşuyordu. Kimi ise her şey yolundaymış gibi görünürken kendi içinde cevaplayamadığı sorularla mücadele ediyordu.",
@@ -70,13 +93,17 @@
       "Ve bütün bu hikâyeler, bir yerde buluşacaktı. Her hayatın anlatılmayı bekleyen bir hikâyesi vardır. 🤍"
     ];
 
-    let secili = 0;
+    let secili = '0', yanitIdx = null;
     const alan = document.getElementById('metin');
 
+    function say(y) { return y.reduce((t, k) => t + 1 + (k.yanitlar ? k.yanitlar.length : 0), 0); }
+
     function ciz() {
+      document.getElementById('s-soz').textContent = say(JSON.parse(localStorage.getItem('g_soz') || '[]'));
+      document.getElementById('s-gif').textContent = say(JSON.parse(localStorage.getItem('g_gif') || '[]'));
       alan.innerHTML = paragraflar.map((p, i) => {
         const y = JSON.parse(localStorage.getItem('g_' + i) || '[]');
-        return `<div class="satir"><p>${p}</p><button class="y-btn" onclick="ac(${i})"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="y-sayi">${y.length}</span></button></div>`;
+        return `<div class="satir"><p>${p}</p><button class="y-btn" onclick="ac('${i}')"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="y-sayi">${say(y)}</span></button></div>`;
       }).join('');
     }
 
@@ -84,9 +111,30 @@
       secili = i;
       document.getElementById('modal').style.display = 'flex';
       const y = JSON.parse(localStorage.getItem('g_' + i) || '[]');
-      document.getElementById('liste').innerHTML = y.length ? y.map(k => `<div class="y-oge"><b>${k.ad} diyor ki</b><br>${k.t}</div>`).join('') : '<p style="text-align:center;color:#777">Henüz yorum yok.</p>';
+      document.getElementById('liste').innerHTML = y.length ? y.map((k, idx) => `
+        <div class="y-oge">
+          <div class="y-ust"><div><b>${k.ad} diyor ki</b><br>${k.t}</div><button class="kalp-btn" onclick="begen(${idx})">♡ ${k.begeni || 0}</button></div>
+          <button class="yanit-btn" onclick="yanitAc(${idx})">Yanıtla</button>
+          ${(k.yanitlar || []).map(yn => `<div class="yanit-kutu"><b>${yn.ad} diyor ki</b><br>${yn.t}</div>`).join('')}
+        </div>`).join('') : '<p style="text-align:center;color:#777">Henüz yorum yok.</p>';
     }
 
+    function begen(idx) {
+      const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
+      y[idx].begeni = (y[idx].begeni || 0) + 1;
+      localStorage.setItem('g_' + secili, JSON.stringify(y));
+      ac(secili);
+    }
+
+    function yanitAc(idx) {
+      yanitIdx = idx;
+      const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
+      document.getElementById('yanitHedef').innerHTML = `<b>${y[idx].ad} diyor ki</b><br>${y[idx].t}`;
+      document.getElementById('yanitModal').style.display = 'flex';
+    }
+
+    function yanitKapat() { document.getElementById('yanitModal').style.display = 'none'; }
+    function emojiEkle(e, hedefId) { document.getElementById(hedefId).value += e; }
     function kapat() { document.getElementById('modal').style.display = 'none'; }
 
     function ekle() {
@@ -94,11 +142,22 @@
       const t = document.getElementById('yorum').value.trim();
       if (!t) return;
       const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
-      y.push({ ad, t });
+      y.push({ ad, t, begeni: 0, yanitlar: [] });
       localStorage.setItem('g_' + secili, JSON.stringify(y));
       document.getElementById('yorum').value = '';
-      ac(secili);
-      ciz();
+      ac(secili); ciz();
+    }
+
+    function yanitGonder() {
+      const ad = document.getElementById('yanitAd').value.trim() || 'Okur';
+      const t = document.getElementById('yanitMetin').value.trim();
+      if (!t) return;
+      const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
+      y[yanitIdx].yanitlar = y[yanitIdx].yanitlar || [];
+      y[yanitIdx].yanitlar.push({ ad, t });
+      localStorage.setItem('g_' + secili, JSON.stringify(y));
+      document.getElementById('yanitMetin').value = '';
+      yanitKapat(); ac(secili); ciz();
     }
 
     ciz();

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş | Hayat Bir Yerde Buluşur - Ayzümrütgülü</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #f4f0ea;
+      color: #2c2c2c;
+      font-family: 'Georgia', serif;
+      line-height: 1.85;
+      padding-bottom: 80px;
+    }
+    header {
+      background-color: #eae4dc;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd6cc;
+    }
+    .logo { font-size: 20px; font-weight: bold; color: #2c2c2c; text-decoration: none; }
+    .geri-btn { color: #3d3c2b; text-decoration: none; font-family: sans-serif; font-size: 14px; font-weight: bold; }
+
+    .okuma-alani {
+      max-width: 720px;
+      margin: 60px auto 0;
+      padding: 0 24px;
+    }
+
+    /* 1. Bölüm Başlığı ve Açılış Sözü (Sabit) */
+    .bolum-ust {
+      text-align: center;
+      margin-bottom: 55px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid #ddd6cc;
+    }
+    .bolum-ust h1 {
+      font-size: 28px;
+      font-weight: normal;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+      color: #2c2c2c;
+    }
+    .acilis-sozu {
+      font-style: italic;
+      font-size: 18px;
+      color: #5c534c;
+    }
+
+    /* 2. Tek Efekt: Yavaşça Belirip Yukarı Süzülme */
+    .efekt-paragraf {
+      font-size: 17px;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 1.3s ease-out, transform 1.3s ease-out;
+    }
+    .efekt-paragraf.gorundu {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Ayzümrütgülü</a>
+    <a href="oku.html" class="geri-btn">← Bölümlere Dön</a>
+  </header>
+
+  <main class="okuma-alani">
+    <!-- BÖLÜM BAŞI AÇILIŞ SÖZÜ -->
+    <div class="bolum-ust">
+      <h1>GİRİŞ</h1>
+      <p class="acilis-sozu">“Her hayatın anlatılmayı bekleyen bir hikâyesi vardır.”</p>
+    </div>
+
+    <!-- EFEKT İLE AÇILAN BÖLÜM METNİ -->
+    <p class="efekt-paragraf">Herkesin bir hayatı vardı. Dışarıdan bakıldığında sıradan görünen, içinde kimsenin bilmediği onlarca hikâye barındıran hayatlar...</p>
+
+    <p class="efekt-paragraf">Kimi, geçmişinde bıraktıklarıyla yaşamayı öğrenmişti. Kimi, geleceğe dair kurduğu hayallerin peşinden koşuyordu. Kimi ise her şey yolundaymış gibi görünürken kendi içinde cevaplayamadığı sorularla mücadele ediyordu.</p>
+
+    <p class="efekt-paragraf">Eylül Aydemir, hayatını kendi kurallarıyla yaşamaya alışmış bir kadındı. Başkalarının gözünde güçlü, başarılı ve ne istediğini bilen biriydi. Oysa kimsenin görmediği bir yanı daha vardı. Söyleyemedikleri, içine attıkları ve bazen kendisinin bile anlamlandıramadığı duyguları...</p>
+
+    <p class="efekt-paragraf">Karan Sancak ise sorumluluklarının bilincinde, hayatın ona yüklediği görevleri yerine getiren bir adamdı. İnsanlara karşı mesafeli görünse de sevdiklerine verdiği değer, kelimelerinden çok davranışlarında saklıydı. Onun da anlatmadığı, anlatamadığı bir hayatı vardı.</p>
+
+    <p class="efekt-paragraf">İkisi de kendi dünyasında, kendi doğrularıyla yaşıyordu. Aileleri, dostları, hayalleri ve omuzlarında taşıdıkları sorumlulukları vardı. Henüz birbirlerinin hayatında değillerdi. Birbirlerinden habersiz, aynı dünyanın farklı köşelerinde kendi hikâyelerini yazıyorlardı.</p>
+
+    <p class="efekt-paragraf">Belki de hayat, insanları bir araya getirmek için en doğru zamanı beklemiyordu. Belki de bazı karşılaşmaların anlamı, ancak zaman geçtikten sonra anlaşılıyordu.</p>
+
+    <p class="efekt-paragraf">Bu, yalnızca iki insanın hikâyesi değildi.</p>
+
+    <p class="efekt-paragraf">Bu; ailelerin, dostlukların, kayıpların, umutların, söylenenlerin ve bazen de sessizliğin hikâyesiydi.</p>
+
+    <p class="efekt-paragraf">Ve bütün bu hikâyeler, bir yerde buluşacaktı. Her hayatın anlatılmayı bekleyen bir hikâyesi vardır. 🤍</p>
+  </main>
+
+  <script>
+    const paragraflar = document.querySelectorAll('.efekt-paragraf');
+    const gozlemci = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('gorundu');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    paragraflar.forEach(p => gozlemci.observe(p));
+  </script>
+
+</body>
+</html>
+

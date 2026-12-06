@@ -1,6 +1,4 @@
-
-
-<!DOCTYPE html>
+      <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -14,24 +12,24 @@
     .geri { color: #3d3c2b; text-decoration: none; font-family: sans-serif; font-size: 14px; font-weight: bold; }
     .kart { max-width: 760px; margin: 40px auto 0; background: #f7f4ef; padding: 45px 50px; border-radius: 12px; border: 1px solid #e2dbd0; }
     h1 { font-size: 22px; font-family: sans-serif; letter-spacing: 2px; color: #3d3c2b; padding-bottom: 15px; border-bottom: 1px solid #e2dbd0; }
-  .soz-kutu { position: relative; margin: 85px 0 0; padding-right: 42px; text-align: center; font-style: italic; font-size: 18px; color: #4a423b; }
-.gif-kutu { position: relative; margin: 130px 0 260px; padding-right: 42px; }
-.bolum-gif { display: block; width: 100%; max-width: 520px; height: 220px; object-fit: cover; border-radius: 8px; margin: 0 auto; }
+    .soz-kutu { position: relative; margin: 85px 0 0; padding-right: 42px; text-align: center; font-style: italic; font-size: 18px; color: #4a423b; }
+    .gif-kutu { position: relative; margin: 130px 0 260px; padding-right: 42px; }
+    .bolum-gif { display: block; width: 100%; max-width: 520px; height: 220px; object-fit: cover; border-radius: 8px; margin: 0 auto; }
     .satir { position: relative; margin-bottom: 26px; padding-right: 42px; }
     .y-btn { position: absolute; right: 0; bottom: -2px; background: none; border: none; cursor: pointer; }
     .y-btn svg { width: 21px; height: 21px; fill: #5c5752; }
     .y-sayi { position: absolute; top: -5px; right: -6px; background: #d97c74; color: #fff; font: bold 11px sans-serif; min-width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 99; align-items: center; justify-content: center; padding: 15px; }
     .m-kutu { background: #f4efe6; width: 100%; max-width: 520px; max-height: 85vh; border-radius: 10px; padding: 25px; display: flex; flex-direction: column; font-family: sans-serif; }
-       .m-ust { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dcd4c8; padding-bottom: 12px; margin-bottom: 10px; }
+    .m-ust { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dcd4c8; padding-bottom: 12px; margin-bottom: 10px; }
     .kapat { background: none; border: none; font-size: 18px; color: #c87a72; cursor: pointer; font-weight: bold; }
     .liste { flex: 1; overflow-y: auto; margin-bottom: 15px; display: block; }
     .y-oge { width: 100%; padding: 14px 0; border-bottom: 1px solid #e3dcd0; font-size: 14px; text-align: left; }
     .y-ust { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; }
-    .kalp-btn { background: none; border: none; color: #d96b62; cursor: pointer; font-size: 16px; display: flex; align-items: center; gap: 4px; }
+    .kalp-btn { background: none; border: none; color: #d96b62; cursor: pointer; font-size: 16px; display: flex; align-items: center; gap: 4px; font-weight: normal; }
     .y-alt { display: flex; gap: 16px; margin-top: 6px; }
     .yanit-btn { background: none; border: none; color: #7a7267; font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline; }
-    .yanit-kutu { margin-left: 18px; padding-left: 12px; border-left: 2px solid #dcd4c8; margin-top: 10px; font-size: 13px; }
+    .yanit-kutu { margin-left: 16px; padding: 10px 0 8px; border-bottom: 1px solid #e3dcd0; font-size: 13px; }
     .emojiler { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; font-size: 18px; cursor: pointer; }
     .yanit-hedef { background: #e8e1d5; padding: 10px 12px; border-radius: 6px; font-size: 13px; color: #2c2c2c; text-align: left; }
     input, textarea { width: 100%; background: #dcd6cc; border: none; border-radius: 4px; padding: 10px; margin-bottom: 10px; font-family: sans-serif; }
@@ -43,7 +41,7 @@
   <header><a href="index.html" class="logo">Ayzümrütgülü</a><a href="oku.html" class="geri">← Bölümlere Dön</a></header>
   <main class="kart">
     <h1>GİRİŞ</h1>
-   <div class="soz-kutu">
+    <div class="soz-kutu">
       <p>“Her hayatın anlatılmayı bekleyen bir hikâyesi vardır.”</p>
       <button class="y-btn" onclick="ac('soz')"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="y-sayi" id="s-soz">0</span></button>
     </div>
@@ -54,7 +52,7 @@
     <div id="metin"></div>
   </main>
 
-   <div class="modal" id="modal">
+  <div class="modal" id="modal">
     <div class="m-kutu">
       <div class="m-ust"><h3>Yorumlar</h3><button class="kapat" onclick="kapat()">✕</button></div>
       <div class="liste" id="liste"></div>
@@ -81,8 +79,9 @@
       <textarea id="yanitMetin" rows="3" placeholder="Yanıt yazınız..."></textarea>
       <button class="paylas" onclick="yanitGonder()">Yanıtı Gönder</button>
     </div>
-  
-   <script>
+  </div>
+
+  <script>
     const paragraflar = [
       "Herkesin bir hayatı vardı. Dışarıdan bakıldığında sıradan görünen, içinde kimsenin bilmediği onlarca hikâye barındıran hayatlar...",
       "Kimi, geçmişinde bıraktıklarıyla yaşamayı öğrenmişti. Kimi, geleceğe dair kurduğu hayallerin peşinden koşuyordu. Kimi ise her şey yolundaymış gibi görünürken kendi içinde cevaplayamadığı sorularla mücadele ediyordu.",
@@ -98,86 +97,162 @@
     let secili = '0', yanitIdx = null;
     const alan = document.getElementById('metin');
 
-    function say(y) { return y.reduce((t, k) => t + 1 + (k.yanitlar ? k.yanitlar.length : 0), 0); }
+    function say(y) { return y.reduce(function(t, k) { return t + 1 + (k.yanitlar ? k.yanitlar.length : 0); }, 0); }
 
     function ciz() {
       document.getElementById('s-soz').textContent = say(JSON.parse(localStorage.getItem('g_soz') || '[]'));
       document.getElementById('s-gif').textContent = say(JSON.parse(localStorage.getItem('g_gif') || '[]'));
-      alan.innerHTML = paragraflar.map((p, i) => {
+      alan.innerHTML = '';
+      paragraflar.forEach(function(p, i) {
         const y = JSON.parse(localStorage.getItem('g_' + i) || '[]');
-        return `<div class="satir"><p>${p}</p><button class="y-btn" onclick="ac('${i}')"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="y-sayi">${say(y)}</span></button></div>`;
-      }).join('');
+        const div = document.createElement('div');
+        div.className = 'satir';
+        const pEl = document.createElement('p');
+        pEl.textContent = p;
+        const btn = document.createElement('button');
+        btn.className = 'y-btn';
+        btn.onclick = function() { ac(String(i)); };
+        btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="y-sayi">' + say(y) + '</span>';
+        div.appendChild(pEl);
+        div.appendChild(btn);
+        alan.appendChild(div);
+      });
     }
-           function ac(i) {
+
+    function ac(i) {
       secili = i;
-      document.getElementById('modal').style.display = 'flex';
-      const y = JSON.parse(localStorage.getItem('g_' + i) || '[]');
-      document.getElementById('liste').innerHTML = y.length ? y.map((k, idx) => {
-        const ynSayi = (k.yanitlar || []).length;
-        return `
-        <div class="y-oge">
-          <div class="y-ust">
-            <div><b>${k.ad} diyor ki</b><br>${k.t}</div>
-            <button class="kalp-btn" onclick="begen(${idx})">♥ ${k.begeni || 0}</button>
-          </div>
-          <div class="y-alt">
-            ${ynSayi ? `<button class="yanit-btn" onclick="yanitGoster(${idx})">Yanıtları Göster (${ynSayi})</button>` : ''}
-            <button class="yanit-btn" onclick="yanitAc(${idx})">Yanıtla</button>
-          </div>
-          <div id="yn-alan-${idx}" style="display:none;">
-            ${(k.yanitlar || []).map(yn => `<div class="yanit-kutu"><b>${yn.ad} diyor ki</b><br>${yn.t}</div>`).join('')}
-          </div>
-        </div>`;
-      }).join('') : '<p style="text-align:center;color:#777;padding:20px 0;">Henüz yorum yok.</p>';
-    }
 
-    function yanitGoster(idx) {
-      const el = document.getElementById('yn-alan-' + idx);
-      el.style.display = el.style.display === 'none' ? 'block' : 'none';
-    }
-     function begen(idx) {
-      const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
-      y[idx].begeni = (y[idx].begeni || 0) + 1;
-      localStorage.setItem('g_' + secili, JSON.stringify(y));
-      ac(secili);
-    }
-
-    function yanitAc(idx) {
-      yanitIdx = idx;
-      const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
-      document.getElementById('yanitHedef').innerHTML = `<b>${y[idx].ad} diyor ki</b><br>${y[idx].t}`;
-      document.getElementById('yanitModal').style.display = 'flex';
-    }
-
-    function yanitKapat() { document.getElementById('yanitModal').style.display = 'none'; }
-    function emojiEkle(e, hedefId) { document.getElementById(hedefId).value += e; }
-    function kapat() { document.getElementById('modal').style.display = 'none'; }
-
-    function ekle() {
-      const ad = document.getElementById('ad').value.trim() || 'Okur';
-      const t = document.getElementById('yorum').value.trim();
-      if (!t) return;
-      const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
-      y.push({ ad, t, begeni: 0, yanitlar: [] });
-      localStorage.setItem('g_' + secili, JSON.stringify(y));
-      document.getElementById('yorum').value = '';
-      ac(secili); ciz();
-    }
-
-    function yanitGonder() {
-      const ad = document.getElementById('yanitAd').value.trim() || 'Okur';
-      const t = document.getElementById('yanitMetin').value.trim();
-      if (!t) return;
-      const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
-      y[yanitIdx].yanitlar = y[yanitIdx].yanitlar || [];
-      y[yanitIdx].yanitlar.push({ ad, t });
-      localStorage.setItem('g_' + secili, JSON.stringify(y));
-      document.getElementById('yanitMetin').value = '';
-      yanitKapat(); ac(secili); ciz();
-    }
-
-    ciz();
+document.getElementById('modal').style.display = 'flex';
+const y = JSON.parse(localStorage.getItem('g_' + i) || '[]');
+const liste = document.getElementById('liste');
+liste.innerHTML = '';
+if (!y.length) {
+liste.innerHTML = 'Henüz yorum yok.';
+return;
+}
+y.forEach(function(k, idx) {
+const oge = document.createElement('div');
+oge.className = 'y-oge';
+const ust = document.createElement('div');
+ust.className = 'y-ust';
+const yazi = document.createElement('div');
+const b = document.createElement('b');
+b.textContent = k.ad + ' diyor ki';
+yazi.appendChild(b);
+yazi.appendChild(document.createElement('br'));
+yazi.appendChild(document.createTextNode(k.t));
+const kalp = document.createElement('button');
+kalp.className = 'kalp-btn';
+kalp.textContent = '♡ ' + (k.begeni || 0);
+kalp.onclick = function() { begen(idx); };
+ust.appendChild(yazi);
+ust.appendChild(kalp);
+oge.appendChild(ust);
+const alt = document.createElement('div');
+alt.className = 'y-alt';
+const ynAlan = document.createElement('div');
+ynAlan.id = 'yn-alan-' + idx;
+ynAlan.style.display = 'none';
+const yanitlar = k.yanitlar || [];
+if (yanitlar.length) {
+const gosterBtn = document.createElement('button');
+gosterBtn.className = 'yanit-btn';
+gosterBtn.id = 'yn-btn-' + idx;
+gosterBtn.textContent = 'Yanıtları Göster';
+gosterBtn.onclick = function() { yanitGoster(idx); };
+alt.appendChild(gosterBtn);
+yanitlar.forEach(function(yn, yIdx) {
+const ynKutu = document.createElement('div');
+ynKutu.className = 'yanit-kutu';
+const ynUst = document.createElement('div');
+ynUst.className = 'y-ust';
+const ynYazi = document.createElement('div');
+const ynB = document.createElement('b');
+ynB.textContent = yn.ad + ':';
+ynYazi.appendChild(ynB);
+ynYazi.appendChild(document.createElement('br'));
+ynYazi.appendChild(document.createTextNode(yn.t));
+const ynKalp = document.createElement('button');
+ynKalp.className = 'kalp-btn';
+ynKalp.textContent = '♡ ' + (yn.begeni || 0);
+ynKalp.onclick = function() { yanitBegen(idx, yIdx); };
+ynUst.appendChild(ynYazi);
+ynUst.appendChild(ynKalp);
+ynKutu.appendChild(ynUst);
+ynAlan.appendChild(ynKutu);
+});
+}
+const yanitBtn = document.createElement('button');
+yanitBtn.className = 'yanit-btn';
+yanitBtn.textContent = 'Yanıtla';
+yanitBtn.onclick = function() { yanitAc(idx); };
+alt.appendChild(yanitBtn);
+oge.appendChild(alt);
+oge.appendChild(ynAlan);
+liste.appendChild(oge);
+});
+}
+function yanitGoster(idx) {
+const el = document.getElementById('yn-alan-' + idx);
+const btn = document.getElementById('yn-btn-' + idx);
+if (!el) return;
+const acik = el.style.display === 'block';
+el.style.display = acik ? 'none' : 'block';
+if (btn) btn.textContent = acik ? 'Yanıtları Göster' : 'Yanıtları Gizle';
+}
+function begen(idx) {
+const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
+y[idx].begeni = (y[idx].begeni || 0) + 1;
+localStorage.setItem('g_' + secili, JSON.stringify(y));
+ac(secili);
+}
+function yanitBegen(idx, yIdx) {
+const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
+y[idx].yanitlar[yIdx].begeni = (y[idx].yanitlar[yIdx].begeni || 0) + 1;
+localStorage.setItem('g_' + secili, JSON.stringify(y));
+ac(secili);
+yanitGoster(idx);
+}
+function yanitAc(idx) {
+yanitIdx = idx;
+const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
+const hedef = document.getElementById('yanitHedef');
+hedef.innerHTML = '';
+const b = document.createElement('b');
+b.textContent = y[idx].ad + ' diyor ki';
+hedef.appendChild(b);
+hedef.appendChild(document.createElement('br'));
+hedef.appendChild(document.createTextNode(y[idx].t));
+document.getElementById('yanitModal').style.display = 'flex';
+}
+function yanitKapat() { document.getElementById('yanitModal').style.display = 'none'; }
+function emojiEkle(e, hedefId) { document.getElementById(hedefId).value += e; }
+function kapat() { document.getElementById('modal').style.display = 'none'; }
+function ekle() {
+const ad = document.getElementById('ad').value.trim() || 'Okur';
+const t = document.getElementById('yorum').value.trim();
+if (!t) return;
+const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
+y.push({ ad: ad, t: t, begeni: 0, yanitlar: [] });
+localStorage.setItem('g_' + secili, JSON.stringify(y));
+document.getElementById('yorum').value = '';
+ac(secili); ciz();
+}
+function yanitGonder() {
+const ad = document.getElementById('yanitAd').value.trim() || 'Okur';
+const t = document.getElementById('yanitMetin').value.trim();
+if (!t) return;
+const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
+y[yanitIdx].yanitlar = y[yanitIdx].yanitlar || [];
+y[yanitIdx].yanitlar.push({ ad: ad, t: t, begeni: 0 });
+localStorage.setItem('g_' + secili, JSON.stringify(y));
+document.getElementById('yanitMetin').value = '';
+yanitKapat(); ac(secili); yanitGoster(yanitIdx); ciz();
+}
+ciz();
   </script>
 </body>
 </html>
+
+
 

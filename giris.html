@@ -1,315 +1,105 @@
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giriş | Hayat Bir Yerde Buluşur - Ayzümrütgülü</title>
+  <title>Giriş | Hayat Bir Yerde Buluşur</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: #ebe5dc;
-      color: #2c2c2c;
-      font-family: 'Georgia', serif;
-      line-height: 1.85;
-      padding-bottom: 80px;
-      overflow-x: hidden;
-    }
-    header {
-      background-color: #e3dcd2;
-      padding: 16px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #d5cdc2;
-    }
+    body { background: #ebe5dc; color: #2c2c2c; font-family: Georgia, serif; line-height: 1.85; padding-bottom: 60px; }
+    header { background: #e3dcd2; padding: 15px 8%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d5cdc2; }
     .logo { font-size: 20px; font-weight: bold; color: #2c2c2c; text-decoration: none; }
-    .geri-btn { color: #3d3c2b; text-decoration: none; font-family: sans-serif; font-size: 14px; font-weight: bold; }
-
-    .okuma-karti {
-      max-width: 780px;
-      margin: 45px auto 0;
-      background-color: #f7f4ef;
-      padding: 50px 55px;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e2dbd0;
-    }
-    .bolum-baslik {
-      font-size: 22px;
-      font-family: sans-serif;
-      letter-spacing: 2px;
-      color: #3d3c2b;
-      margin-bottom: 25px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid #e2dbd0;
-    }
-    .acilis-sozu {
-      text-align: center;
-      font-style: italic;
-      font-size: 18px;
-      color: #4a423b;
-      margin: 25px 0 35px;
-    }
-
-    .bulusma-efekti {
-      position: relative;
-      height: 70px;
-      margin: 10px auto 45px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .cizgi-sol, .cizgi-sag {
-      height: 1.5px;
-      width: 0;
-      background: linear-gradient(90deg, transparent, #8c7a6b);
-      animation: yaklasma 2.4s ease-out forwards;
-    }
-    .cizgi-sag { background: linear-gradient(270deg, transparent, #8c7a6b); }
-    .merkez-isik {
-      width: 10px;
-      height: 10px;
-      background-color: #8c7a6b;
-      border-radius: 50%;
-      margin: 0 14px;
-      opacity: 0;
-      transform: scale(0.2);
-      box-shadow: 0 0 15px rgba(140, 122, 107, 0.8);
-      animation: bulusmaParlama 1.2s ease-out 1.8s forwards;
-    }
-    @keyframes yaklasma { to { width: 140px; } }
-    @keyframes bulusmaParlama {
-      0% { opacity: 0; transform: scale(0.2); }
-      60% { opacity: 1; transform: scale(1.4); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    .paragraf-satir {
-      position: relative;
-      margin-bottom: 28px;
-      padding-right: 45px;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 1s ease-out, transform 1s ease-out;
-    }
-    .paragraf-satir.gorundu { opacity: 1; transform: translateY(0); }
-    .paragraf-satir p { font-size: 17px; color: #2c2c2c; }
-
-    .yorum-btn {
-      position: absolute;
-      right: 0;
-      bottom: -4px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      padding: 4px;
-    }
-    .yorum-ikon { width: 22px; height: 22px; fill: #5c5752; }
-    .yorum-sayi {
-      position: absolute;
-      top: -4px;
-      right: -6px;
-      background-color: #d97c74;
-      color: white;
-      font-family: sans-serif;
-      font-size: 11px;
-      font-weight: bold;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
-    }
-
-    .modal-arka {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-kutu {
-      background-color: #f4efe6;
-      width: 100%;
-      max-width: 560px;
-      max-height: 85vh;
-      border-radius: 10px;
-      padding: 28px 32px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-      font-family: sans-serif;
-    }
-    .modal-ust {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #dcd4c8;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .modal-ust h3 { font-size: 18px; color: #2c2c2c; }
-    .kapat-btn { background: none; border: none; font-size: 20px; color: #c87a72; cursor: pointer; font-weight: bold; }
-    .yorum-listesi { flex: 1; overflow-y: auto; margin-bottom: 20px; padding-right: 6px; }
-    .yorum-oge { padding: 12px 0; border-bottom: 1px solid #e3dcd0; }
-    .yorum-yazar { font-weight: bold; font-size: 13px; color: #3d3c2b; margin-bottom: 4px; }
-    .yorum-metin { font-size: 14px; color: #2c2c2c; }
-    .bos-yorum { text-align: center; color: #7a7267; font-size: 14px; padding: 20px 0; }
-    .yorum-form label { display: block; text-align: center; font-size: 13px; color: #555; margin-bottom: 6px; }
-    .yorum-form input, .yorum-form textarea {
-      width: 100%;
-      background-color: #dcd6cc;
-      border: none;
-      border-radius: 4px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-family: sans-serif;
-      font-size: 14px;
-      color: #2c2c2c;
-    }
-    .yorum-form textarea { height: 75px; resize: none; }
-    .paylas-btn {
-      width: 100%;
-      background-color: #5c5852;
-      color: white;
-      border: none;
-      padding: 11px;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    @media (max-width: 650px) { .okuma-karti { padding: 30px 22px; margin: 25px 12px 0; } }
+    .geri { color: #3d3c2b; text-decoration: none; font-family: sans-serif; font-size: 14px; font-weight: bold; }
+    .kart { max-width: 760px; margin: 40px auto 0; background: #f7f4ef; padding: 45px 50px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid #e2dbd0; }
+    h1 { font-size: 22px; font-family: sans-serif; letter-spacing: 2px; color: #3d3c2b; padding-bottom: 15px; border-bottom: 1px solid #e2dbd0; }
+    .soz { text-align: center; font-style: italic; font-size: 18px; color: #4a423b; margin: 25px 0 30px; }
+    .efekt { height: 60px; margin-bottom: 35px; display: flex; align-items: center; justify-content: center; }
+    .c1, .c2 { height: 1.5px; width: 0; background: linear-gradient(90deg, transparent, #8c7a6b); animation: yaklas 2.2s ease-out forwards; }
+    .c2 { background: linear-gradient(270deg, transparent, #8c7a6b); }
+    .nokta { width: 10px; height: 10px; background: #8c7a6b; border-radius: 50%; margin: 0 12px; opacity: 0; box-shadow: 0 0 14px #8c7a6b; animation: parla 1s ease-out 1.7s forwards; }
+    @keyframes yaklas { to { width: 130px; } }
+    @keyframes parla { to { opacity: 1; transform: scale(1.2); } }
+    .satir { position: relative; margin-bottom: 26px; padding-right: 42px; animation: belir 1.2s ease-out forwards; }
+    @keyframes belir { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .y-btn { position: absolute; right: 0; bottom: -2px; background: none; border: none; cursor: pointer; }
+    .y-btn svg { width: 21px; height: 21px; fill: #5c5752; }
+    .y-sayi { position: absolute; top: -5px; right: -6px; background: #d97c74; color: #fff; font: bold 11px sans-serif; min-width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 99; align-items: center; justify-content: center; padding: 15px; }
+    .m-kutu { background: #f4efe6; width: 100%; max-width: 520px; max-height: 85vh; border-radius: 10px; padding: 25px; display: flex; flex-direction: column; font-family: sans-serif; }
+    .m-ust { display: flex; justify-content: space-between; border-bottom: 1px solid #dcd4c8; padding-bottom: 10px; margin-bottom: 15px; }
+    .kapat { background: none; border: none; font-size: 19px; color: #c87a72; cursor: pointer; font-weight: bold; }
+    .liste { flex: 1; overflow-y: auto; margin-bottom: 15px; }
+    .y-oge { padding: 10px 0; border-bottom: 1px solid #e3dcd0; font-size: 14px; }
+    input, textarea { width: 100%; background: #dcd6cc; border: none; border-radius: 4px; padding: 10px; margin-bottom: 10px; font-family: sans-serif; }
+    .paylas { width: 100%; background: #5c5852; color: #fff; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+    @media (max-width: 650px) { .kart { padding: 28px 20px; margin: 20px 10px 0; } }
   </style>
 </head>
 <body>
-  <header>
-    <a href="index.html" class="logo">Ayzümrütgülü</a>
-    <a href="oku.html" class="geri-btn">← Bölümlere Dön</a>
-  </header>
+  <header><a href="index.html" class="logo">Ayzümrütgülü</a><a href="oku.html" class="geri">← Bölümlere Dön</a></header>
+  <main class="kart">
+    <h1>GİRİŞ</h1>
+    <p class="soz">“Her hayatın anlatılmayı bekleyen bir hikâyesi vardır.”</p>
+    <div class="efekt"><div class="c1"></div><div class="nokta"></div><div class="c2"></div></div>
+    <div id="metin"></div>
+  </main>
 
-  <main class="okuma-karti">
-    <h1 class="bolum-baslik">GİRİŞ</h1>
-    <p class="acilis-sozu">“Her hayatın anlatılmayı bekleyen bir hikâyesi vardır.”</p>
-    <div class="bulusma-efekti">
-      <div class="cizgi-sol"></div>
-      <div class="merkez-isik"></div>
-      <div class="cizgi-sag"></div>
+  <div class="modal" id="modal">
+    <div class="m-kutu">
+      <div class="m-ust"><h3>Yorumlar</h3><button class="kapat" onclick="kapat()">✕</button></div>
+      <div class="liste" id="liste"></div>
+      <input id="ad" placeholder="Kullanıcı Adı">
+      <textarea id="yorum" rows="3" placeholder="Yorum yazınız..."></textarea>
+      <button class="paylas" onclick="ekle()">Paylaş</button>
     </div>
+  </div>
 
-    <div id="bolum-icerik">
-      <div class="paragraf-satir" data-id="giris-1">
-        <p>Herkesin bir hayatı vardı. Dışarıdan bakıldığında sıradan görünen, içinde kimsenin bilmediği onlarca hikâye barındıran hayatlar...</p>
-        <button class="yorum-btn" onclick="yorumAc('giris-1')"><svg class="yorum-ikon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="yorum-sayi" id="sayi-giris-1">0</span></button>
-      </div>
-      <div class="paragraf-satir" data-id="giris-2">
-        <p>Kimi, geçmişinde bıraktıklarıyla yaşamayı öğrenmişti. Kimi, geleceğe dair kurduğu hayallerin peşinden koşuyordu. Kimi ise her şey yolundaymış gibi görünürken kendi içinde cevaplayamadığı sorularla mücadele ediyordu.</p>
-        <button class="yorum-btn" onclick="yorumAc('giris-2')"><svg class="yorum-ikon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="yorum-sayi" id="sayi-giris-2">0</span></button>
-      </div>
-      <div class="paragraf-satir" data-id="giris-3">
-        <p>Eylül Aydemir, hayatını kendi kurallarıyla yaşamaya alışmış bir kadındı. Başkalarının gözünde güçlü, başarılı ve ne istediğini bilen biriydi. Oysa kimsenin görmediği bir yanı daha vardı. Söyleyemedikleri, içine attıkları ve bazen kendisinin bile anlamlandıramadığı duyguları...</p>
-        <button class="yorum-btn" onclick="yorumAc('giris-3')"><svg class="yorum-ikon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="yorum-sayi" id="sayi-giris-3">0</span></button>
-      </div>
-      <div class="paragraf-satir" data-id="giris-4">
-        <p>Karan Sancak ise sorumluluklarının bilincinde, hayatın ona yüklediği görevleri yerine getiren bir adamdı. İnsanlara karşı mesafeli görünse de sevdiklerine verdiği değer, kelimelerinden çok davranışlarında saklıydı. Onun da anlatmadığı, anlatamadığı bir hayatı vardı.</p>
-        <button class="yorum-btn" onclick="yorumAc('giris-4')"><svg class="yorum-ikon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="yorum-sayi" id="sayi-giris-4">0</span></button>
-      </div>
-      <div class="paragraf-satir" data-id="giris-5">
-        <p>İkisi de kendi dünyasında, kendi doğrularıyla yaşıyordu. Aileleri, dostları, hayalleri ve omuzlarında taşıdıkları sorumlulukları vardı. Henüz birbirlerinin hayatında değillerdi. Birbirlerinden habersiz, aynı dünyanın farklı köşelerinde kendi hikâyelerini yazıyorlardı.</p>
-        <button class="yorum-btn" onclick="yorumAc('giris-5')"><svg class="yorum-ikon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="yorum-sayi" id="sayi-giris-5">0</span></button>
-      </div>
-      <div class="paragraf-satir" data-id="giris-6">
-        <p>Belki de hayat, insanları bir araya getirmek için en doğru zamanı beklemiyordu. Belki de bazı karşılaşmaların anlamı, ancak zaman geçtikten sonra anlaşılıyordu.</p>
-        <button class="yorum-btn" onclick="yorumAc('giris-6')"><svg class="yorum-ikon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="yorum-sayi" id="sayi-giris-6">0</span></button>
-      </div>
-      <div class="paragraf-satir" data-id="giris-7">
-        <p>Bu, yalnızca iki insanın hikâyesi değildi.</p>
-        <button class="yorum-btn" onclick="yorumAc('giris-7')"><svg class="yorum-ikon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="yorum-sayi" id="sayi-giris-7">0</span></button>
-      </div>
-      <div class="paragraf-satir" data-id="giris-8">
-        <p>Bu; ailelerin, dostlukların, kayıpların, umutların, söylenenlerin ve bazen de sessizliğin hikâyesiydi.</p>
+  <script>
+    const paragraflar = [
+      "Herkesin bir hayatı vardı. Dışarıdan bakıldığında sıradan görünen, içinde kimsenin bilmediği onlarca hikâye barındıran hayatlar...",
+      "Kimi, geçmişinde bıraktıklarıyla yaşamayı öğrenmişti. Kimi, geleceğe dair kurduğu hayallerin peşinden koşuyordu. Kimi ise her şey yolundaymış gibi görünürken kendi içinde cevaplayamadığı sorularla mücadele ediyordu.",
+      "Eylül Aydemir, hayatını kendi kurallarıyla yaşamaya alışmış bir kadındı. Başkalarının gözünde güçlü, başarılı ve ne istediğini bilen biriydi. Oysa kimsenin görmediği bir yanı daha vardı. Söyleyemedikleri, içine attıkları ve bazen kendisinin bile anlamlandıramadığı duyguları...",
+      "Karan Sancak ise sorumluluklarının bilincinde, hayatın ona yüklediği görevleri yerine getiren bir adamdı. İnsanlara karşı mesafeli görünse de sevdiklerine verdiği değer, kelimelerinden çok davranışlarında saklıydı. Onun da anlatmadığı, anlatamadığı bir hayatı vardı.",
+      "İkisi de kendi dünyasında, kendi doğrularıyla yaşıyordu. Aileleri, dostları, hayalleri ve omuzlarında taşıdıkları sorumlulukları vardı. Henüz birbirlerinin hayatında değillerdi. Birbirlerinden habersiz, aynı dünyanın farklı köşelerinde kendi hikâyelerini yazıyorlardı.",
+      "Belki de hayat, insanları bir araya getirmek için en doğru zamanı beklemiyordu. Belki de bazı karşılaşmaların anlamı, ancak zaman geçtikten sonra anlaşılıyordu.",
+      "Bu, yalnızca iki insanın hikâyesi değildi.",
+      "Bu; ailelerin, dostlukların, kayıpların, umutların, söylenenlerin ve bazen de sessizliğin hikâyesiydi.",
+      "Ve bütün bu hikâyeler, bir yerde buluşacaktı. Her hayatın anlatılmayı bekleyen bir hikâyesi vardır. 🤍"
+    ];
 
-0
+    let secili = 0;
+    const alan = document.getElementById('metin');
 
-Ve bütün bu hikâyeler, bir yerde buluşacaktı. Her hayatın anlatılmayı bekleyen bir hikâyesi vardır. 🤍
-0
+    function ciz() {
+      alan.innerHTML = paragraflar.map((p, i) => {
+        const y = JSON.parse(localStorage.getItem('g_' + i) || '[]');
+        return `<div class="satir"><p>${p}</p><button class="y-btn" onclick="ac(${i})"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg><span class="y-sayi">${y.length}</span></button></div>`;
+      }).join('');
+    }
 
+    function ac(i) {
+      secili = i;
+      document.getElementById('modal').style.display = 'flex';
+      const y = JSON.parse(localStorage.getItem('g_' + i) || '[]');
+      document.getElementById('liste').innerHTML = y.length ? y.map(k => `<div class="y-oge"><b>${k.ad} diyor ki</b><br>${k.t}</div>`).join('') : '<p style="text-align:center;color:#777">Henüz yorum yok.</p>';
+    }
 
-Yorumlar
-✕
+    function kapat() { document.getElementById('modal').style.display = 'none'; }
 
+    function ekle() {
+      const ad = document.getElementById('ad').value.trim() || 'Okur';
+      const t = document.getElementById('yorum').value.trim();
+      if (!t) return;
+      const y = JSON.parse(localStorage.getItem('g_' + secili) || '[]');
+      y.push({ ad, t });
+      localStorage.setItem('g_' + secili, JSON.stringify(y));
+      document.getElementById('yorum').value = '';
+      ac(secili);
+      ciz();
+    }
 
-Kullanıcı Adı
-Yorum
-Paylaş
-
-
-const satirlar = document.querySelectorAll('.paragraf-satir');
-satirlar.forEach((s, index) => {
-setTimeout(() => { s.classList.add('gorundu'); }, 400 + (index * 250));
-});
-let aktifParagrafId = null;
-function sayilariGuncelle() {
-satirlar.forEach(satir => {
-const id = satir.getAttribute('data-id');
-const kayitli = JSON.parse(localStorage.getItem('yorumlar_' + id) || '[]');
-const rozet = document.getElementById('sayi-' + id);
-if (rozet) rozet.textContent = kayitli.length;
-});
-}
-function yorumAc(id) {
-aktifParagrafId = id;
-document.getElementById('yorumModal').style.display = 'flex';
-yorumlariListele();
-}
-function yorumKapat() {
-document.getElementById('yorumModal').style.display = 'none';
-}
-function yorumlariListele() {
-const liste = document.getElementById('yorumListesi');
-const kayitli = JSON.parse(localStorage.getItem('yorumlar_' + aktifParagrafId) || '[]');
-if (kayitli.length === 0) {
-liste.innerHTML = 'Bu satıra henüz yorum yapılmamış. İlk yorumu sen yaz!';
-return;
-}
-liste.innerHTML = kayitli.map(y => '' + y.ad + ' diyor ki' + y.metin + '').join('');
-}
-function yorumEkle() {
-const ad = document.getElementById('kullaniciAdi').value.trim() || 'Misafir Okur';
-const metin = document.getElementById('yorumMetni').value.trim();
-if (!metin) return;
-const kayitli = JSON.parse(localStorage.getItem('yorumlar_' + aktifParagrafId) || '[]');
-kayitli.push({ ad: ad, metin: metin });
-localStorage.setItem('yorumlar_' + aktifParagrafId, JSON.stringify(kayitli));
-document.getElementById('yorumMetni').value = '';
-yorumlariListele();
-sayilariGuncelle();
-}
-window.onclick = function(e) {
-if (e.target === document.getElementById('yorumModal')) yorumKapat();
-};
-sayilariGuncelle();
-
-
-
-Bu kodun en altı `</html>` ile bitiyor, yani hiçbir parçası kesilmedi. Bunu **`giris.html`** içine yapıştırıp **Commit changes** yaptığında tüm bölüm sırayla ekrana akacak ve yorum balonların aktif olacak.
-
-<FollowUp>
-Bu tam kodu yapıştırıp kaydettikten sonra yazılar ve yorum balonları ekranda göründü mü?
-</FollowUp>
+    ciz();
+  </script>
+</body>
+</html>
 

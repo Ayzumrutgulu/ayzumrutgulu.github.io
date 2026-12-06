@@ -26,9 +26,9 @@
     .liste { flex: 1; overflow-y: auto; margin-bottom: 15px; display: block; }
     .y-oge { width: 100%; padding: 14px 0; border-bottom: 1px solid #e3dcd0; font-size: 14px; text-align: left; }
     .y-ust { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; }
-    .kalp-btn { background: none; border: none; color: #d96b62; cursor: pointer; font-size: 16px; display: flex; align-items: center; gap: 4px; font-weight: normal; }
+   .kalp-btn { background: none; border: none; color: #d96b62; cursor: pointer; font-size: 21px; display: flex; align-items: center; gap: 5px; font-weight: bold; }
     .y-alt { display: flex; gap: 16px; margin-top: 6px; }
-    .yanit-btn { background: none; border: none; color: #7a7267; font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline; }
+  .yanit-btn { background: none; border: none; color: #3d3c2b; font-size: 13px; font-weight: bold; cursor: pointer; padding: 0; text-decoration: underline; }
     .yanit-kutu { margin-left: 16px; padding: 10px 0 8px; border-bottom: 1px solid #e3dcd0; font-size: 13px; }
     .emojiler { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; font-size: 18px; cursor: pointer; }
     .yanit-hedef { background: #e8e1d5; padding: 10px 12px; border-radius: 6px; font-size: 13px; color: #2c2c2c; text-align: left; }
@@ -143,7 +143,7 @@ yazi.appendChild(document.createElement('br'));
 yazi.appendChild(document.createTextNode(k.t));
 const kalp = document.createElement('button');
 kalp.className = 'kalp-btn';
-kalp.textContent = '♡ ' + (k.begeni || 0);
+kalp.textContent = (k.begeni > 0 ? '♥ ' : '♡ ') + (k.begeni || 0);
 kalp.onclick = function() { begen(idx); };
 ust.appendChild(yazi);
 ust.appendChild(kalp);
@@ -174,7 +174,7 @@ ynYazi.appendChild(document.createElement('br'));
 ynYazi.appendChild(document.createTextNode(yn.t));
 const ynKalp = document.createElement('button');
 ynKalp.className = 'kalp-btn';
-ynKalp.textContent = '♡ ' + (yn.begeni || 0);
+ynKalp.textContent = (yn.begeni > 0 ? '♥ ' : '♡ ') + (yn.begeni || 0);
 ynKalp.onclick = function() { yanitBegen(idx, yIdx); };
 ynUst.appendChild(ynYazi);
 ynUst.appendChild(ynKalp);

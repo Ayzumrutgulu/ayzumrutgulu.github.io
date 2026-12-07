@@ -178,11 +178,11 @@ ynKalp.className = 'kalp-btn';
 
 ynKalp.innerHTML = (yn.begeni > 0 ? '♥' : '♡') + '<span class="kalp-sayi">' + (yn.begeni || 0) + '</span>';
 ynKalp.onclick = function(e) { e.stopPropagation(); yanitBegen(idx, yIdx); };
+ynUst.appendChild(ynYazi);
 ynUst.appendChild(ynKalp);
 ynKutu.appendChild(ynUst);
 ynAlan.appendChild(ynKutu);
 });
-}
 const yanitBtn = document.createElement('button');
 yanitBtn.className = 'yanit-btn';
 yanitBtn.textContent = 'Yanıtla';

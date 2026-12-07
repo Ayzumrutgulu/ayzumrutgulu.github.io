@@ -23,7 +23,7 @@
     .m-kutu { background: #f4efe6; width: 100%; max-width: 520px; max-height: 85vh; border-radius: 10px; padding: 25px; display: flex; flex-direction: column; font-family: sans-serif; }
     .m-ust { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dcd4c8; padding-bottom: 12px; margin-bottom: 10px; }
     .kapat { background: none; border: none; font-size: 18px; color: #c87a72; cursor: pointer; font-weight: bold; }
-    .liste { flex: 1; overflow-y: auto; margin-bottom: 15px; display: block; }
+    .liste { flex: 1; overflow-y: auto; margin-bottom: 15px; display: block; } .y-alt { display: flex; gap: 16px; margin-top: 6px; }
     .y-oge { width: 100%; padding: 14px 0; border-bottom: 1px solid #e3dcd0; font-size: 14px; text-align: left; }
     .y-ust { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; }
    .kalp-btn { background: none; border: none; color: #d96b62; cursor: pointer; font-size: 21px; display: flex; align-items: center; gap: 5px; font-weight: bold; }
@@ -145,6 +145,7 @@ const kalp = document.createElement('button');
 kalp.className = 'kalp-btn';
 
 kalp.innerHTML = (k.begeni > 0 ? '♥' : '♡') + '<span class="kalp-sayi">' + (k.begeni || 0) + '</span>';
+kalp.onclick = function(e) { e.stopPropagation(); begen(idx); };
 ust.appendChild(yazi);
 ust.appendChild(kalp);
 oge.appendChild(ust);
@@ -176,7 +177,7 @@ const ynKalp = document.createElement('button');
 ynKalp.className = 'kalp-btn';
 
 ynKalp.innerHTML = (yn.begeni > 0 ? '♥' : '♡') + '<span class="kalp-sayi">' + (yn.begeni || 0) + '</span>';
-ynUst.appendChild(ynYazi);
+ynKalp.onclick = function(e) { e.stopPropagation(); yanitBegen(idx, yIdx); };
 ynUst.appendChild(ynKalp);
 ynKutu.appendChild(ynUst);
 ynAlan.appendChild(ynKutu);

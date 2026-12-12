@@ -146,7 +146,7 @@
     <div class="kartlar">
         <div class="kart">
             <h3>GİRİŞ</h3>
-          <p><span style="font-size:13px; color:#5c5752; display:inline-flex; align-items:center; gap:5px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg><span id="y-b2">0</span> &nbsp;&nbsp; 👁 <span id="o-b2">0</span></span></p>
+       <p><span style="font-size:13px; color:#5c5752; display:inline-flex; align-items:center; gap:5px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg><span id="y-giris">0</span> &nbsp;&nbsp; 👁 <span id="o-giris">0</span></span></p>
             <a href="giris.html" class="btn-kucuk">Oku</a>
         </div>
         <div class="kart">
@@ -175,19 +175,22 @@
     </div>
 </footer>
        <script>
-    function bolumSay(onEk) {
+    function sayilariGuncelle() {
       let toplam = 0;
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith(onEk)) {
+        if (key && key.indexOf('g_') === 0) {
           const y = JSON.parse(localStorage.getItem(key) || '[]');
           toplam += y.reduce(function(t, item) { return t + 1 + (item.yanitlar ? item.yanitlar.length : 0); }, 0);
         }
       }
-      return toplam;
+      const yEl = document.getElementById('y-giris');
+      const oEl = document.getElementById('o-giris');
+      if (yEl) yEl.textContent = toplam;
+      if (oEl) oEl.textContent = localStorage.getItem('okunma_giris') || '0';
     }
-    document.getElementById('y-giris').textContent = bolumSay('g_');
-    document.getElementById('o-giris').textContent = localStorage.getItem('okunma_giris') || '0';
+    sayilariGuncelle();
+    window.addEventListener('pageshow', sayilariGuncelle);
   </script>
 </body>
 </html>

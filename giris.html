@@ -254,6 +254,7 @@ document.getElementById('yanitMetin').value = '';
 yanitKapat(); ac(secili); yanitGoster(yanitIdx); ciz();
 }
 ciz();
+localStorage.setItem('okunma_giris', Number(localStorage.getItem('okunma_giris') || 0) + 1);
   </script>
 </body>
 </html>

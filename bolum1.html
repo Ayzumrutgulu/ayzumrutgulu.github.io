@@ -501,7 +501,7 @@ Ve onlar henüz tanışmamışken, kendi hikâyelerini yaşamaya devam ediyorlar
   </div>
 
   <script>
-    const ham = document.getElementById('hamMetin').value.trim();
+       const ham = document.getElementById('hamMetin').textContent.trim();
     const paragraflar = ham.split(/\n+/).map(function(s) { return s.trim(); }).filter(Boolean);
     let secili = '0', yanitIdx = null;
     const alan = document.getElementById('metin');

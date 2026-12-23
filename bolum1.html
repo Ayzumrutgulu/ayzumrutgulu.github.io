@@ -515,7 +515,7 @@ Ve onlar henüz tanışmamışken, kendi hikâyelerini yaşamaya devam ediyorlar
        const ham = document.getElementById('hamMetin').textContent.trim();
     const paragraflar = ham.split(/\n+/).map(function(s) { return s.trim(); }).filter(Boolean);
     let secili = '0', yanitIdx = null;
-    const alan = document.getElementById('metin');
+    let alan = document.getElementById('metin');
 
     function say(y) {
       return y.reduce(function(t, k) {
@@ -524,7 +524,7 @@ Ve onlar henüz tanışmamışken, kendi hikâyelerini yaşamaya devam ediyorlar
     }
 
     function ciz() {
-    
+    if (!alan)  alan = document
       alan.innerHTML = '';
       paragraflar.forEach(function(p, i) {
         const y = JSON.parse(localStorage.getItem('b1_' + i) || '[]');

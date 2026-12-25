@@ -524,7 +524,7 @@ Ve onlar henüz tanışmamışken, kendi hikâyelerini yaşamaya devam ediyorlar
     if (document.getElementById('s-soz')) document.getElementById('s-soz').textContent = say(JSON.parse(localStorage.getItem('b1_soz') || '[]'));
       alan.innerHTML = '';
       paragraflar.forEach(function(p, i) {
-         if (p.trim().startsWith('*') {
+         if (p.trim().startsWith('*')) {
       const yildizEl = document.createElement('p');
       yildizEl.textContent = p;
       yildizEl.style.textAlign = 'center';

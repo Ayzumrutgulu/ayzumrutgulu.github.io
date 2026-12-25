@@ -532,6 +532,7 @@ Ve onlar henüz tanışmamışken, kendi hikâyelerini yaşamaya devam ediyorlar
       document.getElementById('metin').appendChild(yildizEl);
       return;
     }
+        const y = JSON.parse(localStorage.getItem('b1_' + i) || '[]');
         const div = document.createElement('div');
         div.className = 'satir';
         const pEl = document.createElement('p');
